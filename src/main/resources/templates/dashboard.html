@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Mishnet</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f1fb;
+            color: #292044;
+        }
+
+        header {
+            background: #351568;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .logout button {
+            background: #ffcc33;
+            color: #351568;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1400px;
+            margin: 35px auto;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            color: #5424a8;
+        }
+
+        .summary {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 6px solid #ffcc33;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .summary h3 {
+            margin: 0 0 10px;
+            color: #777;
+        }
+
+        .number {
+            font-size: 35px;
+            font-weight: bold;
+            color: #5424a8;
+        }
+
+        .message {
+            background: #e1f6e7;
+            color: #176b32;
+            padding: 14px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+        }
+
+        .table-container {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            overflow-x: auto;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .table-container h2 {
+            color: #5424a8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th {
+            background: #5424a8;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f8f5ff;
+        }
+
+        .edit-btn, .delete-btn {
+            border: none;
+            padding: 9px 13px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 13px;
+            display: inline-block;
+        }
+
+        .edit-btn {
+            background: #5424a8;
+            color: white;
+        }
+
+        .delete-btn {
+            background: #d93030;
+            color: white;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>MISHNET | ADMIN PANEL</h1>
+
+    <form class="logout" th:action="@{/logout}" method="post">
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+        <button type="submit">Logout</button>
+    </form>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h2>Welcome, Administrator!</h2>
+        <p>Manage your Mishnet Internet customers.</p>
+    </div>
+
+    <div th:if="${message}" class="message"
+         th:text="${message}">
+    </div>
+
+    <div class="summary">
+        <h3>Total Registered Customers</h3>
+        <div class="number" th:text="${totalCustomers}">0</div>
+    </div>
+
+    <div class="table-container">
+
+        <h2>Customer Management</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Full Name</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Location</th>
+                    <th>Package</th>
+                    <th>Additional Details</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="customer : ${customers}">
+
+                    <td th:text="${customer.id}"></td>
+                    <td th:text="${customer.fullName}"></td>
+                    <td th:text="${customer.phone}"></td>
+                    <td th:text="${customer.email}"></td>
+                    <td th:text="${customer.location}"></td>
+                    <td th:text="${customer.internetPackage}"></td>
+                    <td th:text="${customer.additionalDetails}"></td>
+
+                    <td>
+                        <a class="edit-btn"
+                           th:href="@{/admin/customers/{id}/edit(id=${customer.id})}">
+                            Edit
+                        </a>
+
+                        <form
+                            th:action="@{/admin/customers/{id}/delete(id=${customer.id})}"
+                            method="post"
+                            style="display:inline;"
+                            onsubmit="return confirm('Are you sure you want to delete this customer?');">
+
+                            <input type="hidden"
+                                   th:name="${_csrf.parameterName}"
+                                   th:value="${_csrf.token}">
+
+                            <button class="delete-btn" type="submit">
+                                Delete
+                            </button>
+
+                        </form>
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(customers)}">
+                    <td colspan="8" class="empty">
+                        No customers registered yet.
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Mishnet Internet Services. All Rights Reserved.
+</footer>
+
+</body>
+</html>

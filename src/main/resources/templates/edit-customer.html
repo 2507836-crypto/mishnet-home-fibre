@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Customer | Mishnet</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #f3efff;
+            color: #292044;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #5424a8;
+            text-align: center;
+        }
+
+        p {
+            text-align: center;
+            color: #777;
+        }
+
+        label {
+            display: block;
+            margin-top: 17px;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        button, .back {
+            display: inline-block;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 22px;
+        }
+
+        button {
+            background: #5424a8;
+            color: white;
+        }
+
+        .back {
+            background: #e9e3f5;
+            color: #5424a8;
+        }
+
+        button:hover {
+            background: #37166f;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Customer</h1>
+    <p>Update customer information in Mishnet.</p>
+
+    <form th:action="@{/admin/customers/{id}/update(id=${customer.id})}"
+          method="post">
+
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+
+        <label>Full Name</label>
+        <input type="text" name="fullName"
+               th:value="${customer.fullName}" required>
+
+        <label>Phone Number</label>
+        <input type="text" name="phone"
+               th:value="${customer.phone}" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email"
+               th:value="${customer.email}">
+
+        <label>Location</label>
+        <input type="text" name="location"
+               th:value="${customer.location}" required>
+
+        <label>Internet Package</label>
+        <select name="internetPackage" required>
+            <option value="5 Mbps Starter"
+                    th:selected="${customer.internetPackage == '5 Mbps Starter'}">
+                5 Mbps Starter
+            </option>
+
+            <option value="10 Mbps Standard"
+                    th:selected="${customer.internetPackage == '10 Mbps Standard'}">
+                10 Mbps Standard
+            </option>
+
+            <option value="20 Mbps Premium"
+                    th:selected="${customer.internetPackage == '20 Mbps Premium'}">
+                20 Mbps Premium
+            </option>
+
+            <option value="50 Mbps Business"
+                    th:selected="${customer.internetPackage == '50 Mbps Business'}">
+                50 Mbps Business
+            </option>
+        </select>
+
+        <label>Additional Details</label>
+        <textarea name="additionalDetails"
+                  th:text="${customer.additionalDetails}"></textarea>
+
+        <div class="actions">
+            <button type="submit">Save Changes</button>
+            <a class="back" th:href="@{/admin/dashboard}">
+                Back to Dashboard
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

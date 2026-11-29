@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Registration | Mishnet</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #351568, #7952b3);
+            min-height: 100vh;
+            padding: 30px 15px;
+            color: #292044;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            text-align: center;
+            color: #5424a8;
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #5424a8;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 17px;
+            color: #351568;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #5424a8;
+            box-shadow: 0 0 5px rgba(84,36,168,0.2);
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .payment-box {
+            background: #f4f0ff;
+            border-left: 5px solid #5424a8;
+            padding: 18px;
+            margin-top: 25px;
+            border-radius: 8px;
+        }
+
+        .payment-box h3 {
+            color: #5424a8;
+            margin-bottom: 10px;
+        }
+
+        .payment-box p {
+            margin: 7px 0;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            background: #5424a8;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #351568;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #5424a8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        .required {
+            color: red;
+        }
+
+        @media(max-width: 500px) {
+            .container {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">MISHNET</div>
+
+    <p class="subtitle">
+        Fast, Reliable and Affordable Internet
+    </p>
+
+    <h2>Customer Registration</h2>
+
+    <form th:action="@{/register}" method="post">
+
+        <!-- SPRING SECURITY CSRF TOKEN -->
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+
+        <label>Full Name <span class="required">*</span></label>
+
+        <input type="text"
+               name="fullName"
+               placeholder="Enter your full name"
+               required>
+
+        <label>Phone Number <span class="required">*</span></label>
+
+        <input type="tel"
+               name="phone"
+               placeholder="e.g. 0712345678"
+               pattern="0[0-9]{9}"
+               title="Enter a valid 10-digit Kenyan phone number"
+               required>
+
+        <label>Email Address</label>
+
+        <input type="email"
+               name="email"
+               placeholder="Enter your email address">
+
+        <label>Installation Location <span class="required">*</span></label>
+
+        <input type="text"
+               name="location"
+               placeholder="Enter your estate, town or area"
+               required>
+
+        <label>Select Internet Package <span class="required">*</span></label>
+
+        <select name="internetPackage" id="internetPackage" required>
+
+            <option value="">-- Select Internet Package --</option>
+
+            <option value="10 Mbps Starter">
+                10 Mbps - KES 1,000 per month
+            </option>
+
+            <option value="12 Mbps Standard">
+                12 Mbps - KES 1,500 per month
+            </option>
+
+            <option value="15 Mbps Premium">
+                15 Mbps - KES 2,000 per month
+            </option>
+
+            <option value="20 Mbps">
+                20 Mbps - KES 2,500 per month
+            </option>
+
+            <option value="22 Mbps">
+                22 Mbps - KES 3,000 per month
+            </option>
+
+            <option value="25 Mbps Business">
+                25 Mbps - KES 3,500 per month
+            </option>
+
+        </select>
+
+        <label>Additional Information</label>
+
+        <textarea name="additionalDetails"
+                  placeholder="Any additional information about your installation?"></textarea>
+
+        <!-- PAYMENT INSTRUCTIONS -->
+        <div class="payment-box">
+
+            <h3>M-Pesa Payment Instructions</h3>
+
+            <p><strong>Payment Method:</strong> M-Pesa Paybill</p>
+
+            <p><strong>Paybill Number:</strong> 4052145</p>
+
+            <p><strong>Account Number:</strong> Your registered phone number</p>
+
+            <p><strong>Payment:</strong> Fixed monthly package price</p>
+
+            <p>
+                Please register first. You will receive payment
+                instructions after registration.
+            </p>
+
+            <p>
+                <strong>Note:</strong> Your payment must be verified
+                by Mishnet administration.
+            </p>
+
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Submit Registration
+        </button>
+
+    </form>
+
+    <a th:href="@{/}" class="back">
+        ← Back to Homepage
+    </a>
+
+</div>
+
+</body>
+</html>
